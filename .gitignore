@@ -1,0 +1,76 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# Environment Variables & Secrets (NEVER COMMIT)
+.env
+.env.*
+.envrc
+*.env
+*.key
+*.pem
+*.cert
+*.crt
+*.pfx
+secrets/
+secrets.*
+credentials.json
+*api_key*
+*API_KEY*
+!.env.example
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.~lock.*#
+
+# Operating System files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# Logs
+*.log
+app.log
+logs/
+
+# Generated model weights & heavy artifacts
+*.joblib
+*.pkl
+*.safetensors
+*.onnx
+*.h5
+*.pt
+*.pth
+
+# Generated outputs directory contents (keep structure via .gitkeep)
+outputs/*
+!outputs/.gitkeep
+
+# Data archives & compressed files
+liar_dataset.zip
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# One-time / temporary scripts
+fill_results.py
+
+# Documentation drafts / exports
+*.docx
+*.pdf

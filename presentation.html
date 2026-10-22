@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TARP Project Presentation — VIT Vellore</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e14;
+            --bg-surface: #111820;
+            --bg-elevated: #1a2230;
+            --bg-inset: #0d1117;
+            --border-dim: #1e2d3d;
+            --accent-green: #00ff88;
+            --accent-red: #ff3366;
+            --accent-amber: #ffaa00;
+            --accent-cyan: #00d4ff;
+            --text-primary: #c5d1de;
+            --text-muted: #6a8a9e;
+            --font-display: 'JetBrains Mono', monospace;
+            --font-body: 'IBM Plex Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* --- Presentation Framework --- */
+        .deck-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide {
+            position: absolute;
+            width: 90%;
+            max-width: 1200px;
+            height: 80%;
+            max-height: 800px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-dim);
+            border-radius: 12px;
+            padding: 40px;
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.95) translateY(20px);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1) translateY(0);
+            z-index: 10;
+        }
+
+        /* --- Slide Header & Footer --- */
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-dim);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .slide-title-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--accent-green);
+            box-shadow: 0 0 8px var(--accent-green);
+        }
+
+        .slide-dot.cyan { background-color: var(--accent-cyan); box-shadow: 0 0 8px var(--accent-cyan); }
+        .slide-dot.red { background-color: var(--accent-red); box-shadow: 0 0 8px var(--accent-red); }
+        .slide-dot.amber { background-color: var(--accent-amber); box-shadow: 0 0 8px var(--accent-amber); }
+
+        .slide-category {
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .slide-title {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-transform: uppercase;
+        }
+
+        .slide-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-dim);
+            padding-top: 15px;
+            margin-top: 20px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* --- Slide Specific Contents --- */
+        .slide-body {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        /* --- UI elements --- */
+        h1, h2, h3 {
+            font-family: var(--font-display);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        li::before {
+            content: ">";
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+            font-weight: 700;
+        }
+
+        .highlight-text {
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        .code-box {
+            background-color: var(--bg-inset);
+            border: 1px solid var(--border-dim);
+            border-radius: 6px;
+            padding: 18px;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: var(--accent-cyan);
+            overflow-x: auto;
+        }
+
+        .card {
+            background-color: var(--bg-elevated);
+            border: 1px solid var(--border-dim);
+            border-radius: 8px;
+            padding: 20px;
+            transition: border-color 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--accent-green);
+        }
+
+        .card-header {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--accent-green);
+        }
+
+        .card-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* --- Title Slide Layout --- */
+        .title-slide {
+            text-align: center;
+            justify-content: center;
+        }
+
+        .title-institution {
+            color: var(--accent-cyan);
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            margin-bottom: 15px;
+        }
+
+        .title-main {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.2;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--accent-green);
+            padding-bottom: 20px;
+            display: inline-block;
+        }
+
+        .title-team {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            font-size: 0.85rem;
+        }
+
+        .team-member {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-dim);
+            border-radius: 6px;
+            padding: 12px;
+        }
+
+        .team-name {
+            font-weight: 600;
+            color: var(--accent-green);
+        }
+
+        .team-reg {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            margin-top: 4px;
+        }
+
+        /* --- Navigation Controls --- */
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            right: 40px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-dim);
+            color: var(--text-primary);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.2);
+        }
+
+        .progress-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background-color: var(--accent-green);
+            box-shadow: 0 0 8px var(--accent-green);
+            width: 0%;
+            transition: width 0.3s ease-out;
+            z-index: 1000;
+        }
+
+        /* --- Table Styling --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            background-color: var(--bg-inset);
+            border: 1px solid var(--border-dim);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 10px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-dim);
+        }
+
+        th {
+            background-color: var(--bg-elevated);
+            color: var(--accent-cyan);
+            font-family: var(--font-display);
+            font-weight: 600;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .math-expr {
+            font-family: var(--font-display);
+            color: var(--accent-cyan);
+            background: var(--bg-inset);
+            padding: 8px 12px;
+            border-radius: 4px;
+            border-left: 3px solid var(--accent-cyan);
+            margin: 10px 0;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div class="deck-container">
+
+        <!-- SLIDE 1: TITLE SLIDE -->
+        <div class="slide title-slide active" data-index="1">
+            <div class="title-institution">VIT VELLORE &bull; TARP PRESENTATION</div>
+            <div class="slide-body" style="justify-content: center; align-items: center;">
+                <h1 class="title-main">Adaptive Misinformation Detection & Credibility Scoring</h1>
+                <p style="color: var(--text-muted); font-size: 1rem; max-width: 800px; margin: 0 auto 20px auto;">
+                    A Multi-Layer NLP and Rumor propagation cascade simulation model for real-time validation and enforcement.
+                </p>
+                <div style="background: rgba(0, 212, 255, 0.05); border: 1px solid var(--border-dim); padding: 10px 20px; border-radius: 4px; display: inline-block;">
+                    <span style="color: var(--accent-cyan); font-family: var(--font-display); font-size: 0.85rem;">REVIEW TOPIC: Surrey Tech & Patent Innovations</span>
+                </div>
+            </div>
+            <div class="title-team">
+                <div class="team-member">
+                    <div class="team-name">KADHEER VEL RAJ N</div>
+                    <div class="team-reg">Reg No: 22MID0315</div>
+                </div>
+                <div class="team-member">
+                    <div class="team-name">PRITHVIRAJAN R</div>
+                    <div class="team-reg">Reg No: 22MID0239</div>
+                </div>
+                <div class="team-member">
+                    <div class="team-name">SHREEGANTH T</div>
+                    <div class="team-reg">Reg No: 22MID0002</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: PROBLEM STATEMENT -->
+        <div class="slide" data-index="2">
+            <div class="slide-header">
+                <div class="slide-title-group">
+                    <div class="slide-dot red"></div>
+                    <div class="slide-title">Problem Statement</div>
+                </div>
+                <div class="slide-category">Introduction</div>
+            </div>
+            <div class="slide-body">
+                <div class="grid-2">
+                    <div>
+                        <h2 style="color: var(--accent-red); margin-bottom: 15px; text-transform: uppercase;">The Challenge of Fake News</h2>
+                        <ul>
+                            <li><span class="highlight-text">Single-Dimensional Limits</span>: Static text classifiers fail to evaluate the emotional tone, source bias, and external validations.</li>
+                            <li><span class="highlight-text">High Dissemination Rate</span>: Fake claims spread exponentially faster than refutations.</li>
+                            <li><span class="highlight-text">No Enforcement Metric</span>: Platforms lack a continuous scoring logic to flag/block posts based on real-time spread risk.</li>
+                        </ul>
+                    </div>
+                    <div class="card" style="border-left: 4px solid var(--accent-red);">
+                        <h3 style="color: var(--text-primary); margin-bottom: 10px;">Objective</h3>
+                        <p style="font-size: 0.9rem; line-height: 1.6; color: var(--text-primary);">
+                            Build a unified, scalable real-time detection pipeline that fuses semantic NLP, sentiment manipulation checks, speaker history database, and simulated cascade networks to provide an actionable <strong>Credibility Index (0-100)</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>VIT Vellore &bull; TARP Project Review</span>
+                <span>Slide 2 of 8</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: SYSTEM ARCHITECTURE -->
+        <div class="slide" data-index="3">
+            <div class="slide-header">
+                <div class="slide-title-group">
+                    <div class="slide-dot"></div>
+                    <div class="slide-title">System Architecture</div>
+                </div>
+                <div class="slide-category">Core Engine</div>
+            </div>
+            <div class="slide-body">
+                <div class="grid-2">
+                    <div>
+                        <h3 style="color: var(--accent-green); margin-bottom: 15px;">Four-Layer Analysis Pipeline</h3>
+                        <ol style="margin-left: 20px; font-size: 0.9rem; line-height: 1.8;">
+                            <li><strong>Semantic NLP Layer</strong>: Evaluates content authenticity using deep learning (BERT) or fallback local models (TF-IDF + Random Forest).</li>
+                            <li><strong>Sentiment Penalty Layer</strong>: Computes VADER sentiment intensities to detect emotional manipulation.</li>
+                            <li><strong>Speaker History Database</strong>: Maps past statement records (LIAR dataset profiles) to assign speaker reliability quotients.</li>
+                            <li><strong>Verification Layer</strong>: Cross-references claims dynamically against RSS Feeds and Fact-Checking APIs.</li>
+                        </ol>
+                    </div>
+                    <div class="code-box">
+# Unified Inference Pipeline
+def analyze_news(text, speaker):
+    # 1. Calculate base credibility weights
+    cred = calculate_credibility_score(text, speaker)
+    
+    # 2. Simulate Rumor Cascade Network 
+    G, risk = generate_propagation_graph(cred)
+    
+    # 3. Fuse evidence & adjust dynamically
+    results = adaptive_fusion_analysis(cred, risk)
+    
+    return results
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>VIT Vellore &bull; TARP Project Review</span>
+                <span>Slide 3 of 8</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: NOVELTY 1 - SCORE FUSION -->
+        <div class="slide" data-index="4">
+            <div class="slide-header">
+                <div class="slide-title-group">
+                    <div class="slide-dot cyan"></div>
+                    <div class="slide-title">Novelty Layer 1: Credibility Fusion</div>
+                </div>
+                <div class="slide-category">Patent Disclosures</div>
+            </div>
+            <div class="slide-body">
+                <div class="grid-2">
+                    <div>
+                        <h3 style="color: var(--accent-cyan); margin-bottom: 12px;">Unified Credibility Equation</h3>
+                        <p style="font-size: 0.9rem; margin-bottom: 10px;">The credibility score fuses NLP semantics, sentiment manipulation, and source metadata:</p>
+                        <div class="math-expr">
+                            Score = (NLP_Conf * 0.70) + (Sentiment_Factor * 0.15) + (Speaker_Reliability * 0.15)
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">
+                            * VADER Compound scores map to absolute sentiment values; high scores reduce the Sentiment Factor to penalize clickbait titles.
+                        </p>
+                    </div>
+                    <div class="card" style="border-left: 4px solid var(--accent-cyan);">
+                        <div class="card-header">Adaptive Sentiment Mitigation</div>
+                        <p class="card-desc" style="font-size: 0.85rem; line-height: 1.5;">
+                            In high-confidence "Real" statements (P(Real) &ge; 0.75), emotional speech is expected (e.g., geopolitical conflicts). The algorithm automatically scales down the emotional penalty dynamically using:
+                            <br><strong style="color: var(--accent-cyan);">Scale Factor = (1 - P(Real)) / 0.25</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>VIT Vellore &bull; TARP Project Review</span>
+                <span>Slide 4 of 8</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: NOVELTY 2 - ADAPTIVE EVIDENCE FUSION -->
+        <div class="slide" data-index="5">
+            <div class="slide-header">
+                <div class="slide-title-group">
+                    <div class="slide-dot cyan"></div>
+                    <div class="slide-title">Novelty Layer 2: Evidence Fusion Engine</div>
+                </div>
+                <div class="slide-category">Patent Disclosures</div>
+            </div>
+            <div class="slide-body">
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="card-header">1. Conflict Detection</div>
+                        <p class="card-desc">
+                            Detects divergence between NLP confidence and external verifications (Fact-Checks/RSS) using standard deviation weighted by source confidence and reliability.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">2. Entropic Redistribution</div>
+                        <p class="card-desc">
+                            During high-intensity conflicts, the engine drops standard weights and redistributes priority to the source containing the highest information content (lowest entropy).
+                        </p>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">3. Confidence Override</div>
+                        <p class="card-desc">
+                            If the NLP model yields an extreme confidence score (&ge; 90% real), the engine triggers an override, letting NLP dominate to suppress noisy external feeds.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>VIT Vellore &bull; TARP Project Review</span>
+                <span>Slide 5 of 8</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: NOVELTY 3 - RUMOR PROPAGATION -->
+        <div class="slide" data-index="6">
+            <div class="slide-header">
+                <div class="slide-title-group">
+                    <div class="slide-dot cyan"></div>
+                    <div class="slide-title">Novelty Layer 3: Risk Cascade Model</div>
+                </div>
+                <div class="slide-category">Patent Disclosures</div>
+            </div>
+            <div class="slide-body">
+                <div class="grid-2">
+                    <div>
+                        <h3 style="color: var(--accent-cyan); margin-bottom: 12px;">Dynamic NetworkX Simulations</h3>
+                        <ul>
+                            <li>Low-credibility statements automatically simulate a wider, preferential-attachment rumor tree (Barabási-Albert model).</li>
+                            <li><strong>Scale-Free Characteristics</strong>: Demonstrates high node count, large node scale degree, and high reproduction coefficient ($R_0$).</li>
+                        </ul>
+                    </div>
+                    <div class="card" style="border-left: 4px solid var(--accent-cyan);">
+                        <div class="card-header">Misinformation Impact Index (MII)</div>
+                        <p class="card-desc" style="font-size: 0.85rem; line-height: 1.5;">
+                            Calculates the potential harm of a statement using the product:
+                            <br><strong style="color: var(--accent-cyan);">MII = Falsehood_Prob &times; Virality_Potential &times; Vulnerability</strong>
+                            <br>Categorizes risks into Low, Moderate, High, or Critical, matching platforms to automated policy actions (Monitor, Flag, Block).
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>VIT Vellore &bull; TARP Project Review</span>
+                <span>Slide 6 of 8</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: MODEL EVALUATION -->
+        <div class="slide" data-index="7">
+            <div class="slide-header">
+                <div class="slide-title-group">
+                    <div class="slide-dot amber"></div>
+                    <div class="slide-title">Model Evaluation</div>
+                </div>
+                <div class="slide-category">Experimental Results</div>
+            </div>
+            <div class="slide-body">
+                <div style="margin-bottom: 20px;">
+                    <h3 style="color: var(--accent-amber); margin-bottom: 10px;">LIAR Dataset Performance</h3>
+                    <p style="font-size: 0.9rem; margin-bottom: 15px;">
+                        The model was trained and evaluated on <strong>8,126 training rows</strong> mapping pants-fire, false, and barely-true to FAKE (0), and mostly-true and true to REAL (1).
+                    </p>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Classifier Architecture</th>
+                            <th>Accuracy</th>
+                            <th>Precision</th>
+                            <th>Recall</th>
+                            <th>F1-Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>BERT Sequence Classifier (GPU Fine-tuned)</strong></td>
+                            <td style="color: var(--accent-green); font-weight: 600;">61.18%</td>
+                            <td>60.27%</td>
+                            <td>39.20%</td>
+                            <td>47.50%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>TF-IDF + Random Forest Classifier (Fallback)</strong></td>
+                            <td>53.83%</td>
+                            <td>52.74%</td>
+                            <td>34.12%</td>
+                            <td>41.33%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="slide-footer">
+                <span>VIT Vellore &bull; TARP Project Review</span>
+                <span>Slide 7 of 8</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: SURVEILLANCE UI & DEMO -->
+        <div class="slide" data-index="8">
+            <div class="slide-header">
+                <div class="slide-title-group">
+                    <div class="slide-dot"></div>
+                    <div class="slide-title">UI & Verification Review</div>
+                </div>
+                <div class="slide-category">Terminal Demo</div>
+            </div>
+            <div class="slide-body">
+                <div class="grid-2">
+                    <div>
+                        <h3 style="color: var(--accent-green); margin-bottom: 12px;">Surveillance Dashboard Features</h3>
+                        <ul>
+                            <li><strong>Dynamic Model Toggle</strong>: Swap between BERT and RF classifiers on the fly.</li>
+                            <li><strong>Detailed Score Explainability</strong>: Non-zero breakdowns of NLP, sentiment, and metadata contributions.</li>
+                            <li><strong>Live Interactive Graphing</strong>: Simulated propagation network cascade mapping.</li>
+                        </ul>
+                    </div>
+                    <div class="card" style="background-color: var(--bg-inset); border-color: var(--accent-green);">
+                        <h4 style="color: var(--accent-green); margin-bottom: 10px;">Verification Outcomes</h4>
+                        <p style="font-size: 0.85rem; line-height: 1.5; color: var(--text-primary);">
+                            * <strong>Scientific Fact</strong> (e.g. Earth orbit) yields <strong style="color: var(--accent-cyan);">REAL</strong> (Monitor) on BERT.
+                            <br>* <strong>Conspiracy Theory</strong> (e.g. 5G Mind Control) yields <strong style="color: var(--accent-red);">FAKE</strong> (Block) on TF-IDF + RF model fallback with explicit explainability scores.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>VIT Vellore &bull; TARP Project Review</span>
+                <span>Slide 8 of 8</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+        <button class="nav-btn" id="prevBtn">&lt;</button>
+        <button class="nav-btn" id="nextBtn">&gt;</button>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const progressBar = document.getElementById('progressBar');
+        let currentSlide = 1;
+        const totalSlides = slides.length;
+
+        function updateSlidePosition() {
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+                if (parseInt(slide.getAttribute('data-index')) === currentSlide) {
+                    slide.classList.add('active');
+                }
+            });
+            // Update progress bar
+            const percentage = ((currentSlide - 1) / (totalSlides - 1)) * 100;
+            progressBar.style.width = `${percentage}%`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlidePosition();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updateSlidePosition();
+            }
+        }
+
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        // Keyboard support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // Initialize progress
+        updateSlidePosition();
+    </script>
+</body>
+</html>
